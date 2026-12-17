@@ -2,35 +2,114 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050805">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050807">
+<meta name="description" content="Nexora GX Mobile — navegação em modo cyber.">
 <title>Nexora GX Mobile</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050805;color:#39ff66;font-family:monospace}body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}main{max-width:700px;margin:auto;padding:18px 0 28px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #164d24;padding-bottom:12px}h1{font-size:22px;margin:0}#clock{font-size:12px;color:#8cff9e}.tag{font-size:11px;color:#7fff91;margin:10px 0 18px}.search{display:flex;gap:8px}.search input{min-width:0;flex:1}input,select,textarea,button{font:inherit;background:#020402;color:#39ff66;border:1px solid #16802e;border-radius:10px;padding:12px}button{font-weight:bold}button:active,.provider.active{background:#39ff66;color:#001b06}.ai{margin-top:18px;border:1px solid #16802e;border-radius:14px;padding:14px;background:#071007}.providers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.provider{width:100%;min-height:48px}.model{width:100%;margin-bottom:10px}.status{font-size:11px;color:#8cff9e;min-height:30px;margin:8px 2px}.prompt{width:100%;resize:vertical;min-height:110px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.chat{margin-top:12px;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #164d24;border-radius:10px;padding:12px;color:#b6ffc2;background:#020502}.hint{font-size:11px;color:#5f9f6a;margin-top:16px;line-height:1.5}@media(min-width:600px){main{padding-top:28px}.providers{grid-template-columns:repeat(4,1fr)}}
+:root{color-scheme:dark;--bg:#050807;--panel:rgba(9,19,14,.88);--panel2:#0b1710;--green:#39ff78;--mint:#a6ffc2;--muted:#729681;--line:rgba(57,255,120,.23);--purple:#9b5cff;--red:#ff5577;--shadow:0 0 28px rgba(30,255,105,.09)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom));color:#e8fff0;background:radial-gradient(ellipse at 50% -15%,rgba(24,110,55,.23),transparent 48%),linear-gradient(180deg,#050807,#07100b 55%,#040705);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:hidden}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.14;pointer-events:none}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:12px 0 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--green);border-radius:13px;color:var(--green);font-size:23px;font-weight:900;text-shadow:0 0 12px var(--green);box-shadow:inset 0 0 16px #39ff781a,0 0 16px #39ff7820}
+h1{font-size:20px;letter-spacing:1.6px;margin:0;color:#f1fff5}h1 span{color:var(--green);text-shadow:0 0 14px #39ff78}.sub{font-size:9px;letter-spacing:2.2px;color:var(--muted);margin-top:4px}.right{text-align:right}.clock{font-size:14px;color:var(--mint);font-weight:bold}.online{font-size:9px;letter-spacing:1px;color:var(--green);margin-top:5px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);margin-right:5px}
+.hero{padding:27px 5px 19px;text-align:center}.eyebrow{font-size:9px;letter-spacing:3px;color:var(--green);margin-bottom:12px}.hero h2{font-size:clamp(26px,7vw,42px);line-height:1.05;letter-spacing:-1.5px;margin:0;text-shadow:0 0 25px #39ff7827}.hero h2 em{font-style:normal;color:var(--green)}.hero p{font-size:11px;color:#8eaa98;margin:10px 0 0;letter-spacing:.4px}
+.searchbox{display:flex;align-items:center;gap:8px;padding:7px;background:rgba(5,13,8,.94);border:1px solid rgba(57,255,120,.55);border-radius:15px;box-shadow:0 0 22px #39ff7814,inset 0 0 20px #39ff7808}.search-icon{padding-left:8px;color:var(--green);font-size:18px}.searchbox input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:#eaffef;font:12px ui-monospace,monospace;padding:12px 3px}.searchbox input::placeholder{color:#64816d}.go{border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:#041009;font:900 11px ui-monospace,monospace;letter-spacing:1px;box-shadow:0 0 15px #39ff7840}.go:active,.tile:active,.smallbtn:active{transform:scale(.97)}
+.search-options{display:flex;justify-content:space-between;gap:8px;margin:9px 4px 0;font-size:9px;color:#718d79}.search-options span:last-child{color:var(--green)}
+.section{margin-top:23px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}.section-head h3{font-size:11px;letter-spacing:1.7px;margin:0;color:#dfffea}.section-head small{font-size:9px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tile{min-height:83px;padding:12px 7px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(14,30,19,.95),rgba(5,12,8,.95));color:#dfffea;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow);transition:.15s}.tile .ico{font-size:21px;filter:drop-shadow(0 0 7px #39ff7870)}.tile b{font-size:10px;font-weight:600}.tile small{font-size:8px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;box-shadow:var(--shadow)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.smallbtn{display:flex;align-items:center;gap:9px;min-height:45px;padding:10px;border:1px solid #1b4028;border-radius:10px;background:#09140d;color:#dfffea;font:10px ui-monospace,monospace;text-align:left}.smallbtn span{font-size:16px}.smallbtn:active{border-color:var(--green)}
+.list{display:flex;flex-direction:column;gap:7px}.entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #173322;border-radius:9px;background:#07110b;font-size:10px}.entry a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mint);text-decoration:none}.entry button{border:0;background:transparent;color:#789481;font-size:15px;padding:0 4px}
+.empty{font-size:10px;color:#6e8876;padding:8px 2px}
+.footer{margin-top:25px;padding:14px 5px 5px;border-top:1px solid var(--line);text-align:center;color:#597564;font-size:9px;line-height:1.8}.footer strong{color:var(--green);letter-spacing:1px}
+.toast{position:fixed;z-index:5;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid var(--green);border-radius:10px;background:#07130b;color:var(--mint);font-size:10px;transition:.2s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){body{padding-left:22px;padding-right:22px}.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.hero{padding-top:38px}.tile{min-height:95px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">N</div><div><h1>NEXORA <span>GX</span></h1><div class="sub">CYBER GAMING BROWSER</div></div></div>
+ <div class="right"><div class="clock" id="clock">--:--</div><div class="online"><i class="dot"></i>SYSTEM ONLINE</div></div>
+</header>
 <main>
-<header><h1>Nexora GX</h1><span id="clock"></span></header>
-<div class="tag">MOBILE WEB • v1.2.2</div>
-<div class="search"><input id="url" inputmode="url" autocomplete="off" placeholder="URL ou pesquisa..."><button onclick="ir()">Ir</button></div>
-<section class="ai">
-<h2 style="font-size:18px;margin:0">Nexora AI</h2>
-<div style="font-size:12px;margin-top:4px">Escolha sua IA:</div>
-<div class="providers" id="providers"></div>
-<select class="model" id="model"></select>
-<div class="status" id="status">Selecione um provedor.</div>
-<textarea class="prompt" id="prompt" placeholder="Digite sua pergunta..."></textarea>
-<div class="actions"><button onclick="askAI()">Enviar</button><button onclick="clearChat()">Limpar</button></div>
-<div id="chat" class="chat">Nexora AI aguardando...</div>
-</section>
-<div class="hint">Esta versão é uma página web: pode ser hospedada em um site ou aberta localmente como arquivo HTML. A IA usa /api/ai quando houver um backend conectado.</div>
+ <section class="hero"><div class="eyebrow">[ YOUR GATEWAY TO THE GRID ]</div><h2>ENTER THE <em>NEXUS.</em></h2><p>Pesquise. Explore. Domine sua própria rede.</p></section>
+ <form id="searchForm">
+  <div class="searchbox"><span class="search-icon">⌕</span><input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pesquisar ou digitar endereço..." aria-label="Pesquisar ou digitar endereço"><button class="go" type="submit">GO ↗</button></div>
+ </form>
+ <div class="search-options"><span>◆ NAVEGAÇÃO RÁPIDA</span><span>GX ENGINE // READY</span></div>
+ <section class="section">
+  <div class="section-head"><h3>▸ QUICK ACCESS</h3><small>PORTAIS DA REDE</small></div>
+  <div class="grid">
+   <a class="tile" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶</span><b>YouTube</b><small>VIDEO STREAM</small></a>
+   <a class="tile" href="https://www.twitch.tv/" target="_blank" rel="noopener"><span class="ico">◉</span><b>Twitch</b><small>LIVE ZONE</small></a>
+   <a class="tile" href="https://store.steampowered.com/" target="_blank" rel="noopener"><span class="ico">⌘</span><b>Steam</b><small>GAME HUB</small></a>
+   <a class="tile" href="https://www.roblox.com/" target="_blank" rel="noopener"><span class="ico">▧</span><b>Roblox</b><small>PLAY WORLD</small></a>
+   <a class="tile" href="https://github.com/" target="_blank" rel="noopener"><span class="ico">⌬</span><b>GitHub</b><small>CODE BASE</small></a>
+   <a class="tile" href="https://open.spotify.com/" target="_blank" rel="noopener"><span class="ico">♫</span><b>Spotify</b><small>AUDIO GRID</small></a>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h3>▸ GX CONTROL</h3><small>FERRAMENTAS LOCAIS</small></div>
+  <div class="panel"><div class="tools">
+   <button class="smallbtn" id="bookmarkCurrent"><span>☆</span> Salvar favorito</button>
+   <button class="smallbtn" id="copyCurrent"><span>⧉</span> Copiar endereço</button>
+   <button class="smallbtn" id="clearHistory"><span>⌫</span> Limpar histórico</button>
+   <button class="smallbtn" id="matrixToggle"><span>▦</span> Efeito Matrix: ON</button>
+  </div></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h3>▸ FAVORITES</h3><small id="favCount">0 SALVOS</small></div>
+  <div class="panel"><div class="list" id="favorites"><div class="empty">Nenhum favorito ainda. Salve um endereço para acessar depois.</div></div></div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h3>▸ RECENT SIGNALS</h3><small>ÚLTIMOS ACESSOS</small></div>
+  <div class="panel"><div class="list" id="history"><div class="empty">Seu histórico aparecerá aqui.</div></div></div>
+ </section>
 </main>
+<footer class="footer"><strong>NEXORA GX MOBILE</strong><br>BUILT FOR THE NEXT GENERATION // NET WAVES<br>ONE FILE. ZERO EXTRA LIBRARIES.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(),1000);document.getElementById('clock').textContent=new Date().toLocaleTimeString();
-function ir(){let v=document.getElementById('url').value.trim();if(!v)return;let u=v.includes('.')&&!v.includes(' ');if(u){if(!/^https?:\/\//i.test(v))v='https://'+v;try{let x=new URL(v);if(!/^https?:$/.test(x.protocol))return;location.href=x.href}catch{location.href='https://www.google.com/search?q='+encodeURIComponent(v)}}else location.href='https://www.google.com/search?q='+encodeURIComponent(v)}
-const providers={openai:{name:'OpenAI',models:['gpt-5','gpt-5-mini']},anthropic:{name:'Claude',models:['claude-sonnet-4-5','claude-haiku-4-5']},gemini:{name:'Gemini',models:['gemini-2.5-flash','gemini-2.5-pro']},grok:{name:'Grok',models:['grok-4','grok-4-fast']}};let selected='openai';const providerBox=document.getElementById('providers'),modelBox=document.getElementById('model');for(const[id,p]of Object.entries(providers)){const b=document.createElement('button');b.className='provider';b.textContent=p.name;b.dataset.id=id;b.onclick=()=>selectProvider(id);providerBox.appendChild(b)}function selectProvider(id){selected=id;document.querySelectorAll('.provider').forEach(b=>b.classList.toggle('active',b.dataset.id===id));modelBox.innerHTML=providers[id].models.map(m=>`<option value="${m}">${m}</option>`).join('');document.getElementById('status').textContent='Provedor selecionado: '+providers[id].name}selectProvider('openai');
-async function askAI(){const prompt=document.getElementById('prompt').value.trim();if(!prompt)return;const chat=document.getElementById('chat');chat.textContent='Nexora AI: processando...';try{const response=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:selected,model:modelBox.value,prompt})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Erro na API');chat.textContent=data.text||'Sem resposta.'}catch(e){chat.textContent='Erro: '+e.message+'\n\nConecte um backend seguro em /api/ai para ativar as respostas da IA.'}}function clearChat(){document.getElementById('chat').textContent='Nexora AI aguardando...';document.getElementById('prompt').value=''}
+(function(){
+ const $=id=>document.getElementById(id);
+ const KEY_F='nexora_gx_mobile_favorites_v1',KEY_H='nexora_gx_mobile_history_v1';
+ let lastUrl='',matrixOn=true,toastTimer;
+ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+ function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
+ function write(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){toast('Armazenamento indisponível neste modo.')}} 
+ function safeUrl(raw){
+  let value=raw.trim();if(!value)return '';
+  if(/^[a-z][a-z0-9+.-]*:/i.test(value)){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+  if(value.includes(' ')||!value.includes('.'))return 'https://www.google.com/search?q='+encodeURIComponent(value);
+  try{return new URL('https://'+value).href}catch(e){return 'https://www.google.com/search?q='+encodeURIComponent(value)}
+ }
+ function host(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch(e){return url}}
+ function render(){
+  const fav=read(KEY_F),hist=read(KEY_H);$('favCount').textContent=fav.length+' SALVOS';
+  $('favorites').innerHTML='';if(!fav.length)$('favorites').innerHTML='<div class="empty">Nenhum favorito ainda. Salve um endereço para acessar depois.</div>';
+  fav.forEach((url,i)=>{const row=document.createElement('div');row.className='entry';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=host(url);a.title=url;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remover favorito');b.onclick=()=>{const next=read(KEY_F);next.splice(i,1);write(KEY_F,next);render()};row.append(a,b);$('favorites').append(row)});
+  $('history').innerHTML='';if(!hist.length)$('history').innerHTML='<div class="empty">Seu histórico aparecerá aqui.</div>';
+  hist.slice(0,7).forEach(url=>{const row=document.createElement('div');row.className='entry';const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=host(url);a.title=url;row.append(a);$('history').append(row)});
+ }
+ function navigate(raw){const url=safeUrl(raw);if(!url){toast('Endereço inválido. Use HTTP ou HTTPS.');return}lastUrl=url;$('address').value=url;const h=read(KEY_H).filter(x=>x!==url);h.unshift(url);write(KEY_H,h.slice(0,20));render();const opened=window.open(url,'_blank','noopener');if(!opened){toast('O navegador bloqueou a nova aba. Toque novamente ou permita pop-ups.')}else{toast('Portal aberto em nova aba.')} }
+ $('searchForm').addEventListener('submit',e=>{e.preventDefault();navigate($('address').value)});
+ $('bookmarkCurrent').addEventListener('click',()=>{const url=safeUrl($('address').value)||lastUrl;if(!url){toast('Digite um endereço primeiro.');return}const f=read(KEY_F);if(f.includes(url)){toast('Esse favorito já existe.');return}f.unshift(url);write(KEY_F,f.slice(0,30));render();toast('Favorito salvo no dispositivo.')});
+ $('copyCurrent').addEventListener('click',async()=>{const url=safeUrl($('address').value)||lastUrl;if(!url){toast('Nenhum endereço para copiar.');return}try{await navigator.clipboard.writeText(url);toast('Endereço copiado.')}catch(e){$('address').value=url;$('address').focus();$('address').select();toast('Selecione e copie o endereço.')}});
+ $('clearHistory').addEventListener('click',()=>{write(KEY_H,[]);render();toast('Histórico local limpo.')});
+ $('matrixToggle').addEventListener('click',()=>{matrixOn=!matrixOn;$('matrix').style.display=matrixOn?'block':'none';$('matrixToggle').innerHTML='<span>▦</span> Efeito Matrix: '+(matrixOn?'ON':'OFF')});
+ function clock(){$('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,15000);render();
+ // Matrix rain: decorative only; it never reads or records user input.
+ const canvas=$('matrix'),ctx=canvas.getContext('2d');let cols=[],font=13,raf;
+ function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(dpr,0,0,dpr,0,0);font=13;cols=Array(Math.ceil(innerWidth/font)).fill(0).map(()=>Math.random()*-50)}
+ function draw(){if(!matrixOn)return;ctx.fillStyle='rgba(5,8,7,.10)';ctx.fillRect(0,0,innerWidth,innerHeight);ctx.fillStyle='#39ff78';ctx.font=font+'px monospace';for(let i=0;i<cols.length;i++){const ch='01アイウエオカキクケコサシスセソタチツテト'[Math.floor(Math.random()*27)];ctx.fillText(ch,i*font,cols[i]*font);if(cols[i]*font>innerHeight&&Math.random()>.975)cols[i]=0;cols[i]++}raf=requestAnimationFrame(draw)}
+ addEventListener('resize',resize,{passive:true});resize();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(matrixOn&&!matchMedia('(prefers-reduced-motion: reduce)').matches)draw()});
+})();
 </script>
 </body>
 </html>
